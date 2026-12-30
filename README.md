@@ -1,6 +1,6 @@
 # Open Door Yoga
 
-One-page website for a beginner-friendly yoga studio in Glasgow. The signature moment is a 3D spine that unwinds from a desk slump and suggests a class to book.
+One-page website for a beginner-friendly yoga studio in Glasgow. The signature moment is an anatomical 3D body: click where it hurts, see the stretch, and go to the class that helps.
 
 - [Handover guide for the client](docs/handover.md)
 - [The 7 decisions](docs/decisions.md)

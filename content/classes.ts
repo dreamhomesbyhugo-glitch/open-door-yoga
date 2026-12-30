@@ -1,7 +1,7 @@
 // Classes and timetable. Add, remove or move a session here and the timetable,
-// the 3D spine's suggestions and the booking form all update.
+// the 3D body's suggestions and the booking form all update.
 
-export type ZoneId = "neck" | "shoulders" | "lower-back" | "hips";
+export type ZoneId = "neck" | "shoulders" | "lower-back" | "hips" | "all";
 export type ClassId = "desk-back-rescue" | "neck-shoulder-reset" | "first-steps" | "slow-stretch";
 export type Day = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
 
@@ -66,11 +66,13 @@ export const SESSIONS: Session[] = [
   { id: "sat-1000", day: "Saturday", time: "10:00", minutes: 60, classId: "first-steps" },
 ];
 
-export const ZONES: { id: ZoneId; label: string; classId: ClassId; note: string }[] = [
-  { id: "neck", label: "Neck", classId: "neck-shoulder-reset", note: "Hours of looking down at a screen. We start here, sitting down." },
-  { id: "shoulders", label: "Shoulders", classId: "neck-shoulder-reset", note: "They creep up towards your ears by mid-morning. We bring them back." },
-  { id: "lower-back", label: "Lower back", classId: "desk-back-rescue", note: "The classic desk ache. Slow, supported moves, nothing forced." },
-  { id: "hips", label: "Hips", classId: "slow-stretch", note: "Sitting shortens them, and your back pays for it. Long, easy holds help." },
+// The parts of the 3D body a visitor can choose, and the class each one leads to.
+export const ZONES: { id: ZoneId; label: string; classId: ClassId; match: string; ache: string; help: string }[] = [
+  { id: "neck", label: "Neck", classId: "neck-shoulder-reset", match: "a stiff neck", ache: "Hours of looking down at a screen.", help: "Slow, seated neck stretches give it room again." },
+  { id: "shoulders", label: "Shoulders", classId: "neck-shoulder-reset", match: "tight shoulders", ache: "Up by your ears before lunch.", help: "Reaching up and opening out brings them back down." },
+  { id: "lower-back", label: "Lower back", classId: "desk-back-rescue", match: "a sore lower back", ache: "The classic desk ache.", help: "Gentle, supported bends loosen it, with nothing forced." },
+  { id: "hips", label: "Hips", classId: "slow-stretch", match: "tight hips", ache: "Folded into a chair all day.", help: "Long, easy lunges undo the sitting." },
+  { id: "all", label: "Everywhere", classId: "first-steps", match: "aches everywhere", ache: "A bit of everything, honestly.", help: "Start with the basics and stretch from head to toe." },
 ];
 
 export const classById = (id: string) => CLASSES.find((c) => c.id === id);

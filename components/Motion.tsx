@@ -17,7 +17,7 @@ export function Motion() {
       const media = gsap.matchMedia();
       media.add({ full: "(prefers-reduced-motion: no-preference)", calm: "(prefers-reduced-motion: reduce)" }, (context) => {
         const calm = Boolean(context.conditions?.calm);
-        const from = calm ? { autoAlpha: 0 } : { autoAlpha: 0, y: 44 };
+        const from = calm ? { opacity: 0 } : { opacity: 0, y: 44 };
         const below = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
         const reveal = (targets: Element[], trigger: Element) =>
           gsap.from(targets, {

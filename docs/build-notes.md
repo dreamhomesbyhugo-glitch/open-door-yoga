@@ -2,14 +2,16 @@
 
 The customer is a desk worker in Glasgow with a stiff back, on their lunch break, who has never done yoga. Every choice starts there.
 
-The signature moment is a 3D spine, slumped over an imaginary desk. Drag it and it unwinds until it stands tall. Say where you're stiff, that part lights up, and the site suggests a class with times. One tap puts it in the booking form. I built it in code with three.js, so there's no model to download. It works by mouse, touch and keyboard, and shows a still picture where 3D isn't available.
+The page opens with the problem (sitting all day), the solution (small yoga classes) and the benefit (relief, with personal help).
 
-I built the site with Claude Code, using Next.js, plain CSS and GSAP. The eight images were made in Higgsfield from one shared style, so they look like a single shoot.
+The signature moment is an anatomical 3D body, tied to the offer. Its sore spots pulse. Click where it hurts and that area glows while the body moves into a stretch. The next click takes you to the matching class, and one more puts it in the booking form. It works by mouse, touch and keyboard, with a still picture where 3D isn't available.
+
+I built the site with Claude Code, using Next.js, plain CSS and GSAP. The photos and the 3D body were made in Higgsfield, and the photos share one style.
 
 Prices come from the client's prices.csv. Every row is always shown, and an automatic test compares the site's list with the file. The client edits the file and the site updates itself.
 
-Three things in the client's files needed a decision. The brand font file is damaged and its licence note excludes websites, so headings use a close bold condensed match. The four photos are coloured circles, so I replaced them. The three reviews were identical, so I wrote distinct ones.
+The brand font file is damaged and its licence note excludes websites, so headings use a close bold condensed match. The four photos are coloured circles, so I replaced them. The three reviews were identical, so I wrote distinct ones.
 
 Each booking goes to the client's inbox and the test address, with a retry if either fails.
 
-I checked it on desktop and phone sizes, with a keyboard, and with reduced motion switched on. The hardest part was making the spine feel friendly, not medical. Rounder bones, coral discs and a pebble for a head got it there.
+I checked it on desktop and phone sizes, with a keyboard, and with reduced motion switched on. The hardest part was the 3D. My first version, an abstract spine, was too basic, so I replaced it with a full figure people can recognise their own aches in.

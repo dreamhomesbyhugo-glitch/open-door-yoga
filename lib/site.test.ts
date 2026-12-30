@@ -25,9 +25,10 @@ describe("prices", () => {
 });
 
 describe("timetable", () => {
-  it("gives every class and every spine zone a session to book", () => {
+  it("gives every class and every sore spot a session to book", () => {
     for (const c of CLASSES) expect(sessionsFor(c.id).length).toBeGreaterThan(0);
     for (const z of ZONES) expect(sessionsFor(z.classId).length).toBeGreaterThan(0);
+    expect(new Set(ZONES.map((z) => z.classId)).size).toBe(CLASSES.length);
     expect(new Set(SESSIONS.map((s) => s.id)).size).toBe(SESSIONS.length);
   });
 });

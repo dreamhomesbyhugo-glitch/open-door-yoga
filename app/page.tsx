@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { SpineExplorer } from "@/components/SpineExplorer";
+import { BodyExplorer } from "@/components/BodyExplorer";
+import { ClassCards } from "@/components/ClassCards";
 import { BookingForm } from "@/components/BookingForm";
 import { SelectLink } from "@/components/SelectLink";
-import { CLASSES, DAYS, SESSIONS, classById, sessionsFor } from "@/content/classes";
+import { DAYS, SESSIONS, classById } from "@/content/classes";
 import { formatPrice, getPrices } from "@/lib/prices";
 import { structuredData } from "@/lib/structured-data";
 
@@ -28,10 +29,11 @@ export default function Home() {
       <div className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <h1>Undo your desk.</h1>
+            <h1>Undo your desk with yoga.</h1>
+            <p className="hero-sub">Sitting all day locks up your neck, back and hips. Our classes loosen them.</p>
             <p className="lead">
-              Small yoga classes in Glasgow city centre for stiff backs and total beginners. Come on your lunch break. Your
-              first class is free.
+              Slow, beginner-friendly yoga in Glasgow city centre, with eight people at most. Isla knows where you&apos;re stiff
+              and helps you personally, so you go back to work feeling relief.
             </p>
             <div className="actions">
               <a href="#book" className="btn btn-accent">Book my free class</a>
@@ -43,7 +45,7 @@ export default function Home() {
               <li><strong>0</strong> experience needed</li>
             </ul>
           </div>
-          <SpineExplorer />
+          <BodyExplorer />
         </div>
       </div>
 
@@ -52,20 +54,7 @@ export default function Home() {
           <h2>Four classes. All of them start easy.</h2>
           <p>Pick by where it hurts, or just pick the time that suits you.</p>
         </div>
-        <div className="class-grid" data-reveal-group>
-          {CLASSES.map((c) => (
-            <article key={c.id} className="class-card">
-              <div className="class-photo">
-                <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 100vw" />
-              </div>
-              <h3>{c.name}</h3>
-              <p className="class-for">{c.goodFor}</p>
-              <p>{c.description}</p>
-              <p className="class-when">{sessionsFor(c.id).map((s) => `${s.day.slice(0, 3)} ${s.time}`).join(", ")}</p>
-              <SelectLink classId={c.id} className="text-link" label={`Try ${c.name} free`}>Try it free</SelectLink>
-            </article>
-          ))}
-        </div>
+        <ClassCards />
       </section>
 
       <section id="timetable" className="section timetable-band">

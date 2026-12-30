@@ -28,6 +28,7 @@ Your file calls the prices "Item 1" to "Item 6". The names people see are in `li
 | To change | Open |
 | --- | --- |
 | Class names, days and times | `content/classes.ts` |
+| Which class each sore spot leads to | `content/classes.ts`, under `ZONES` |
 | Address, phone, email, opening hours, areas | `content/site.ts` (this also updates what Google reads) |
 | Headlines, your story, reviews, questions | `app/page.tsx` |
 | Privacy page | `app/privacy/page.tsx` |
