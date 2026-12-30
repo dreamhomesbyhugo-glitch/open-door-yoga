@@ -29,22 +29,25 @@ export default function Home() {
       <div className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <h1>Undo your desk with yoga.</h1>
-            <p className="hero-sub">Sitting all day locks up your neck, back and hips. Our classes loosen them.</p>
+            <h1>Undo your desk pain with yoga.</h1>
+            <p className="hero-sub">Sitting long hours locks up your neck, back or hips. Our classes loosen them.</p>
             <p className="lead">
-              Slow, beginner-friendly yoga in Glasgow city centre, with eight people at most. Isla knows where you&apos;re stiff
-              and helps you personally, so you go back to work feeling relief.
+              Slow, beginner-friendly yoga in Glasgow city centre. Maximum 8 people per class, so Isla knows where you&apos;re stiff
+              and helps you personally, and you go back to work feeling relief.
             </p>
             <div className="actions">
-              <a href="#book" className="btn btn-accent">Book my free class</a>
-              <a href="#timetable" className="btn btn-ghost">See the timetable</a>
+              <a href="#timetable" className="btn btn-ghost">Check Our Weekly Schedule</a>
             </div>
             <ul className="facts">
-              <li><strong>8</strong> people at most</li>
+              <li>Maximum <strong>8</strong> people per class</li>
               <li><strong>45</strong> minutes at lunch</li>
               <li><strong>0</strong> experience needed</li>
             </ul>
           </div>
+          <a href="#book" className="book-bar">
+            <span>Book My First FREE Class</span>
+            <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M34 2l10 10-10 10" fill="none" stroke="currentColor" strokeWidth="4" /></svg>
+          </a>
           <BodyExplorer />
         </div>
       </div>
@@ -52,7 +55,7 @@ export default function Home() {
       <section id="classes" className="section wrap">
         <div className="section-head" data-reveal>
           <h2>Four classes. All of them start easy.</h2>
-          <p>Pick by where it hurts, or just pick the time that suits you.</p>
+          <p>Slide each picture from before to after, then pick the class for where it hurts.</p>
         </div>
         <ClassCards />
       </section>
@@ -104,7 +107,7 @@ export default function Home() {
 
       <section id="prices" className="section wrap">
         <div className="section-head" data-reveal>
-          <h2>After that, pay how you like</h2>
+          <h2>After that, choose the best plan that fits your needs</h2>
           <p>No joining fee and no contract.</p>
         </div>
         <ul className="prices" data-reveal-group>
@@ -160,8 +163,8 @@ export default function Home() {
               her shoes without sitting down. A colleague dragged her to a yoga class, she hid at the back, and it helped.
             </p>
             <p>
-              She trained as a teacher, then opened this studio in 2017 for people who feel the way she did that day. Classes stay
-              at eight so she can see everyone, and she&apos;ll never ask you to do something she hasn&apos;t shown you first.
+              She trained as a teacher, then opened this studio in 2017 for people who feel the way she did that day. Maximum
+              8 people per class means she can see everyone, and she&apos;ll never ask you to do something she hasn&apos;t shown you first.
             </p>
             <ul className="credentials">
               <li>500-hour qualified teacher</li>

@@ -30,14 +30,16 @@
 - **Signature moment:** a real 3D element, tied to the offer. It is an anatomical model of the human body with the spine, bones and muscles showing. Its sore spots pulse in coral. Click where it hurts and that area glows, and the body turns and moves into a stretch for it. The next click takes you to the matching class, already picked out, and one more puts it in the booking form.
 - **Why:** the customer sits at a desk and aches. They point at the pain, see it, and are led to the class that helps.
 - **What changed:** the first version was an abstract spine made in code. The client found it too basic, so it was replaced with a full anatomical figure.
+- **Second interactive piece:** each of the four classes has a before-and-after slider. Slide right and the red ache turns into a green, moving, smiling "after". When the 3D body sends you to a class, its slider plays by itself. The slider is our own code, built on a standard range input, so it works by touch, mouse and keyboard.
 - **Pros:** real 3D that can be turned by hand. Works with mouse, touch and keyboard, and pauses when off screen.
 - **Cons:** the library and the model are a large download, so they load after the page and only when that area is on screen. Devices without 3D support see a still picture, and the buttons still lead to a class.
 
 ## 5. Image and video generation: Higgsfield
 
 - **Also looked at:** ElevenLabs image generation, stock photos. No video was made, because the 3D body is the signature moment.
-- **Why:** eight images from one shared description (sandstone Glasgow studio, soft daylight, navy, coral and light wood) look like a single photo shoot.
-- **Models:** Seedream 5.5 for the class photos, Nano Banana 3 for the teacher, kit and doorway. Higgsfield chose them automatically.
+- **Why:** twelve images from one shared description (sandstone Glasgow studio, soft daylight, navy, coral and light wood) look like a single photo shoot.
+- **Models:** Nano Banana 3 for the class pairs, teacher, kit and doorway, and Seedream 5.5 for the group photo. Higgsfield chose them automatically.
+- **Before and after:** each "before" was made by editing its "after", so the person, room and framing match and the slider blends cleanly. Two "before" faces were redone because they still looked like they were smiling.
 - **3D body:** three matching views of an anatomical model (back, front and side) were made as images first, then turned into a 3D model with a skeleton. The poses, the pain glow and the link to each class are our own code.
 - **Pros:** matches the brand colours, and shows ordinary people of different ages and sizes.
 - **Cons:** they aren't the real studio or teacher, so a real client should replace them with photos of their own.

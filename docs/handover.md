@@ -33,6 +33,7 @@ Your file calls the prices "Item 1" to "Item 6". The names people see are in `li
 | Headlines, your story, reviews, questions | `app/page.tsx` |
 | Privacy page | `app/privacy/page.tsx` |
 | Photos | `public/images` (upload a new one with the same name) |
+| Before and after pictures | `public/images`, in pairs such as `back-before.jpg` and `back-after.jpg`. Keep the person in the same spot in both |
 
 ## Where bookings go
 

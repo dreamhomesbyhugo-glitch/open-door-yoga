@@ -13,14 +13,14 @@ const body = Figtree({ variable: "--font-body", subsets: ["latin"], display: "sw
 
 const title = "Beginner yoga in Glasgow, first class free | Open Door Yoga";
 const description =
-  "Small, beginner-friendly yoga classes in Glasgow city centre for stiff backs and desk workers. 45-minute lunch classes, eight people at most. Your first class is free.";
+  "Small, beginner-friendly yoga classes in Glasgow city centre for stiff backs and desk workers. 45-minute lunch classes, maximum 8 people per class. Your first class is free.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: title, template: "%s | Open Door Yoga" },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", siteName: SITE.name, locale: "en_GB", type: "website", images: [{ url: "/images/share.jpg", width: 1200, height: 630, alt: "Open Door Yoga: undo your desk. First class free." }] },
+  openGraph: { title, description, url: "/", siteName: SITE.name, locale: "en_GB", type: "website", images: [{ url: "/images/share.jpg", width: 1200, height: 630, alt: "Open Door Yoga: undo your desk pain with yoga. First class free." }] },
   twitter: { card: "summary_large_image" },
 };
 

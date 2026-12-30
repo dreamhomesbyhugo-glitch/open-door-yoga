@@ -2,9 +2,9 @@
 
 The customer is a desk worker in Glasgow with a stiff back, on their lunch break, who has never done yoga. Every choice starts there.
 
-The page opens with the problem (sitting all day), the solution (small yoga classes) and the benefit (relief, with personal help).
+The page opens with the problem (desk pain), the solution (small yoga classes) and the benefit (relief, with personal help).
 
-The signature moment is an anatomical 3D body, tied to the offer. Its sore spots pulse. Click where it hurts and that area glows while the body moves into a stretch. The next click takes you to the matching class, and one more puts it in the booking form. It works by mouse, touch and keyboard, with a still picture where 3D isn't available.
+The signature moment is an anatomical 3D body, tied to the offer. Its sore spots pulse. Click where it hurts and that area glows while the body moves into a stretch. The next click takes you to the matching class. There, a before-and-after slider turns the red ache into green relief. Both work by mouse, touch and keyboard, with a still picture where 3D isn't available.
 
 I built the site with Claude Code, using Next.js, plain CSS and GSAP. The photos and the 3D body were made in Higgsfield, and the photos share one style.
 

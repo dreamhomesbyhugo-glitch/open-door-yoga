@@ -10,8 +10,8 @@ export type YogaClass = {
   name: string;
   goodFor: string;
   description: string;
-  image: string;
-  alt: string;
+  before: { image: string; alt: string };
+  after: { image: string; alt: string };
 };
 
 export type Session = { id: string; day: Day; time: string; minutes: number; classId: ClassId };
@@ -24,32 +24,32 @@ export const CLASSES: YogaClass[] = [
     name: "Desk Back Rescue",
     goodFor: "Stiff lower backs",
     description: "Slow, supported moves that loosen the part of you the office chair has been holding hostage.",
-    image: "/images/class-back.jpg",
-    alt: "A man in his forties on hands and knees on a navy mat, gently arching his back",
+    before: { image: "/images/back-before.jpg", alt: "a man in his forties, stooped and wincing, with a hand on his sore lower back, which glows red" },
+    after: { image: "/images/back-after.jpg", alt: "the same man smiling and circling his hips, his lower back glowing green" },
   },
   {
     id: "neck-shoulder-reset",
     name: "Neck & Shoulder Reset",
     goodFor: "Screen necks, tight shoulders",
     description: "Mostly seated. Undoes the forward lean you get from a laptop, one easy stretch at a time.",
-    image: "/images/class-neck.jpg",
-    alt: "A woman sitting cross-legged on a coral cushion, tilting her head to stretch her neck",
+    before: { image: "/images/neck-before.jpg", alt: "a woman sitting on a cushion, holding her stiff neck, which glows red" },
+    after: { image: "/images/neck-after.jpg", alt: "the same woman smiling and tilting her head easily, her neck glowing green" },
   },
   {
     id: "slow-stretch",
     name: "Slow Stretch",
     goodFor: "Tight hips, tired heads",
     description: "Long, quiet holds on cushions and blankets. The closest thing to a nap that still counts as exercise.",
-    image: "/images/class-slow.jpg",
-    alt: "A woman resting in child's pose with her forehead on a coral cushion",
+    before: { image: "/images/slow-before.jpg", alt: "a woman kneeling on a mat, wincing with a hand on her tight hip, which glows red" },
+    after: { image: "/images/slow-after.jpg", alt: "the same woman smiling in an open lunge, her hip glowing green" },
   },
   {
     id: "first-steps",
     name: "First Steps",
     goodFor: "Complete beginners",
     description: "The basics, explained in plain English. If you can stand up and lie down, you can do this class.",
-    image: "/images/class-first.jpg",
-    alt: "A young man standing tall on a mat with both arms stretched overhead",
+    before: { image: "/images/first-before.jpg", alt: "a young man slumped and rubbing his shoulder, his shoulders and waist glowing red" },
+    after: { image: "/images/first-after.jpg", alt: "the same man smiling and stretching both arms up, his shoulders and waist glowing green" },
   },
 ];
 
