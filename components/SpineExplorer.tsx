@@ -59,16 +59,28 @@ export function SpineExplorer() {
         setStatus("ready");
         // Unwind part of the way by itself, as an invitation to finish the job.
         timer = window.setTimeout(() => {
-          if (!touched.current) setPosture(55);
+          if (!touched.current && !calm.matches) setPosture(55);
         }, 1100);
       } catch {
         // No WebGL on this device: the still picture stays, and the controls still work.
         if (!cancelled) setStatus("off");
       }
     };
-    void start();
+    // The 3D code is only fetched once a good part of the stage is on screen.
+    // Phones that never scroll this far never download it.
+    const arrival = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        arrival.disconnect();
+        if ("requestIdleCallback" in window) window.requestIdleCallback(() => !cancelled && void start(), { timeout: 600 });
+        else void start();
+      },
+      { threshold: 0.35 },
+    );
+    arrival.observe(element);
     return () => {
       cancelled = true;
+      arrival.disconnect();
       window.clearTimeout(timer);
       observer.disconnect();
       document.removeEventListener("visibilitychange", update);
