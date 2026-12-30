@@ -52,7 +52,8 @@ export function validateBooking(raw: unknown): Result {
   const errors: Errors = {};
   if (name.length < 2) errors.name = "Tell us your name.";
   if (!EMAIL.test(email)) errors.email = "Enter an email address, like sam@example.com.";
-  if (phone && !PHONE.test(phone)) errors.phone = "Check the phone number, or leave it blank.";
+  if (!phone) errors.phone = "Enter your phone number.";
+  else if (!PHONE.test(phone)) errors.phone = "Check the phone number, like 07700 900123.";
   if (!yogaClass) errors.classId = "Choose a class.";
   if (!session || (yogaClass && session.classId !== yogaClass.id)) errors.sessionId = "Choose a day and time.";
   if (!consent) errors.consent = "Tick the box so we can reply to you.";

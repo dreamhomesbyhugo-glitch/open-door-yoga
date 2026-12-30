@@ -26,7 +26,7 @@ export function emailText(lead: Booking, submittedAt: string): string {
     `When: ${lead.session}`,
     `May consider this plan: ${lead.plans || "none ticked"}`,
     `Email: ${lead.email}`,
-    `Phone: ${lead.phone || "not given"}`,
+    `Phone: ${lead.phone}`,
     `Message: ${lead.message || "none"}`,
     "",
     `Sent: ${submittedAt}`,

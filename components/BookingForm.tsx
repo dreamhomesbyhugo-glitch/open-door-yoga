@@ -158,8 +158,8 @@ export function BookingForm({ plans }: { plans: PlanOption[] }) {
       </div>
 
       <div className="field">
-        <label htmlFor="f-phone">Phone <span className="optional">(optional)</span></label>
-        <input {...field("phone")} type="tel" autoComplete="tel" maxLength={24} />
+        <label htmlFor="f-phone">Phone</label>
+        <input {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" maxLength={24} />
         {error("phone")}
       </div>
 

@@ -37,14 +37,17 @@ describe("timetable", () => {
 });
 
 describe("booking", () => {
-  it("accepts a good booking, with or without a phone number", () => {
+  it("accepts a good booking, and needs a phone number", () => {
     expect(validateBooking(good).status).toBe("ok");
-    expect(validateBooking({ ...good, phone: "" }).status).toBe("ok");
+    for (const phone of ["", "12345", "call me"]) {
+      const r = validateBooking({ ...good, phone });
+      expect(r.status === "invalid" && Object.keys(r.errors)).toEqual(["phone"]);
+    }
     expect(validateBooking({ ...good, consent: "on" }).status).toBe("ok");
   });
   it("names each field that needs fixing", () => {
     const result = validateBooking({});
-    expect(result.status === "invalid" && Object.keys(result.errors).sort()).toEqual(["classId", "consent", "email", "name", "sessionId"]);
+    expect(result.status === "invalid" && Object.keys(result.errors).sort()).toEqual(["classId", "consent", "email", "name", "phone", "sessionId"]);
   });
   it("rejects a time that belongs to a different class", () => {
     expect(validateBooking({ ...good, sessionId: "sat-1000" }).status).toBe("invalid");
