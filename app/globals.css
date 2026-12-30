@@ -230,7 +230,12 @@ main:focus { outline: none; }
 /* Prices */
 .prices { display: grid; column-gap: var(--gap); border-top: 4px solid var(--navy); }
 .prices li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
-.prices h3 + p { color: var(--muted); margin-top: 0.25rem; }
+.price-detail { color: var(--muted); margin-top: 0.25rem; }
+.prices .text-link { margin-top: 0.35rem; }
+.prices .btn { margin-top: 0.9rem; }
+.prices .popular { margin-inline: -0.9rem; padding: 1.5rem 0.9rem; border-bottom: 0; border-radius: 12px; background: #ffdcda; }
+.popular .price-detail { color: var(--ink); }
+.popular-tag { width: fit-content; margin-bottom: 0.7rem; padding: 0.3rem 0.75rem; border-radius: 6px; background: var(--navy); color: var(--white); font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
 .price { font-family: var(--heading); font-size: clamp(2.6rem, 4vw, 3.6rem); line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
 @media (min-width: 800px) { .prices { grid-template-columns: 1fr 1fr; } }
 

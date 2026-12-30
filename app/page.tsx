@@ -108,14 +108,18 @@ export default function Home() {
       <section id="prices" className="section wrap">
         <div className="section-head" data-reveal>
           <h2>After that, choose the best plan that fits your needs</h2>
-          <p>No joining fee and no contract.</p>
+          <p>No joining fee and no contract. Whichever you choose, your first class is free.</p>
         </div>
         <ul className="prices" data-reveal-group>
           {prices.map((p) => (
-            <li key={p.item} data-price-item={p.item}>
+            <li key={p.item} data-price-item={p.item} className={p.popular ? "popular" : undefined}>
               <div>
+                {p.popular && <p className="popular-tag">Most popular</p>}
                 <h3>{p.name}</h3>
-                {p.detail && <p>{p.detail}</p>}
+                {p.detail && <p className="price-detail">{p.detail}</p>}
+                <a href="#book" className={p.popular ? "btn btn-accent btn-small" : "text-link"} aria-label={`Try a class free first, then ${p.name}`}>
+                  Try a class free first
+                </a>
               </div>
               <p className="price">{formatPrice(p.pence)}</p>
             </li>

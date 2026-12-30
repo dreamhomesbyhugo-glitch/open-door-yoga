@@ -23,6 +23,8 @@ Your file calls the prices "Item 1" to "Item 6". The names people see are in `li
 | Item 5 | Monthly unlimited |
 | Item 6 | Desk-mate pass |
 
+The "Most popular" tag follows `popular: true` in the same file. Move those words to another line to highlight a different price.
+
 ## Changing anything else
 
 | To change | Open |

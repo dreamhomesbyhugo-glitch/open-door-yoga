@@ -5,16 +5,17 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export type PriceRow = { item: string; pence: number };
-export type Price = PriceRow & { name: string; detail: string };
+export type Price = PriceRow & { name: string; detail: string; popular?: boolean };
 
 // Friendly names for the rows the client sent as "Item 1" to "Item 6".
 // A row that isn't listed here still appears, under the name in the CSV.
-const LABELS: Record<string, { name: string; detail: string }> = {
+// "popular" shades the row and adds the "Most popular" tag.
+const LABELS: Record<string, { name: string; detail: string; popular?: boolean }> = {
   "Item 1": { name: "Four-class pass", detail: "Any four classes, used within two months" },
   "Item 2": { name: "Single class", detail: "Drop in to any class on the timetable" },
   "Item 3": { name: "Back-care workshop", detail: "Two hours on a Sunday, once a month" },
   "Item 4": { name: "One-to-one hour", detail: "Just you and Isla, built around your back" },
-  "Item 5": { name: "Monthly unlimited", detail: "Every class, every week. Cancel any time" },
+  "Item 5": { name: "Monthly unlimited", detail: "Every class, every week. Cancel any time", popular: true },
   "Item 6": { name: "Desk-mate pass", detail: "Five classes to share with a colleague" },
 };
 

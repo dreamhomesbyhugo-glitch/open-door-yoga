@@ -19,6 +19,9 @@ describe("prices", () => {
     const [row] = withLabels(parsePrices("item,price_gbp\nGift voucher,20\n"));
     expect([row.name, formatPrice(row.pence)]).toEqual(["Gift voucher", "£20.00"]);
   });
+  it("marks one price as most popular", () => {
+    expect(getPrices().filter((p) => p.popular).map((p) => p.name)).toEqual(["Monthly unlimited"]);
+  });
   it("stops the build on a broken price instead of hiding it", () => {
     expect(() => parsePrices("item,price_gbp\nItem 1,abc")).toThrow(/line 2/);
   });
