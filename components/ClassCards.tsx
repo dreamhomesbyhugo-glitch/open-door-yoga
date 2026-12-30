@@ -24,7 +24,7 @@ export function ClassCards() {
             <p className="class-for">{c.goodFor}</p>
             <p>{c.description}</p>
             <p className="class-when">{sessionsFor(c.id).map((s) => `${s.day.slice(0, 3)} ${s.time}`).join(", ")}</p>
-            <SelectLink classId={c.id} className="text-link" label={`Try ${c.name} free`}>Try it free</SelectLink>
+            <SelectLink classId={c.id} className="text-link" label={`Try your first class FREE: ${c.name}`}>Try your first class FREE</SelectLink>
           </article>
         );
       })}

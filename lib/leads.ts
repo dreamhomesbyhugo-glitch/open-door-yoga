@@ -19,11 +19,12 @@ export function configFromEnv(env: Record<string, string | undefined> = process.
 
 export function emailText(lead: Booking, submittedAt: string): string {
   return [
-    "New free class booking from the website",
+    "New booking from the website: FREE first class",
     "",
     `Name: ${lead.name}`,
-    `Class: ${lead.className}`,
+    `First class: ${lead.firstClass}, ${lead.className}`,
     `When: ${lead.session}`,
+    `May consider this plan: ${lead.plans || "none ticked"}`,
     `Email: ${lead.email}`,
     `Phone: ${lead.phone || "not given"}`,
     `Message: ${lead.message || "none"}`,
@@ -74,7 +75,7 @@ export async function deliverLead(
           from: config.fromEmail,
           to: [config.inboxEmail],
           reply_to: lead.email,
-          subject: `Free class booking: ${lead.name}, ${lead.className}, ${lead.session}`,
+          subject: `FREE first class booking: ${lead.name}, ${lead.className}, ${lead.session}`,
           text: emailText(lead, submittedAt),
         }),
       }),

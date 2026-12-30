@@ -4,9 +4,9 @@
 import { useSyncExternalStore } from "react";
 import { sessionsFor, sessionById, type ZoneId } from "@/content/classes";
 
-export type Selection = { classId: string; sessionId: string; zone: ZoneId | null };
+export type Selection = { classId: string; sessionId: string; zone: ZoneId | null; plans: string[] };
 
-const EMPTY: Selection = { classId: "", sessionId: "", zone: null };
+const EMPTY: Selection = { classId: "", sessionId: "", zone: null, plans: [] };
 let current = EMPTY;
 const listeners = new Set<() => void>();
 
@@ -19,13 +19,17 @@ function set(next: Selection) {
 export function chooseClass(classId: string, zone = current.classId === classId ? current.zone : null) {
   const keep = sessionById(current.sessionId)?.classId === classId;
   const only = sessionsFor(classId).length === 1 ? sessionsFor(classId)[0].id : "";
-  set({ classId, sessionId: keep ? current.sessionId : only, zone });
+  set({ ...current, classId, sessionId: keep ? current.sessionId : only, zone });
 }
 
 export function chooseSession(sessionId: string) {
   const session = sessionById(sessionId);
-  if (session) set({ classId: session.classId, sessionId, zone: current.classId === session.classId ? current.zone : null });
+  if (session) set({ ...current, classId: session.classId, sessionId, zone: current.classId === session.classId ? current.zone : null });
 }
+
+// Plans the visitor may consider after the free class. A plan's own link picks
+// just that one, and the general free class links clear them.
+export const choosePlans = (plans: string[]) => set({ ...current, plans });
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);

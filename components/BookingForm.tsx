@@ -5,12 +5,15 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CLASSES, sessionById, sessionsFor, classById } from "@/content/classes";
 import { SITE } from "@/content/site";
 import { validateBooking, type Errors, type FieldName } from "@/lib/booking";
-import { chooseClass, chooseSession, useSelection } from "@/lib/selection";
+import { chooseClass, choosePlans, chooseSession, useSelection } from "@/lib/selection";
 
 const ORDER: FieldName[] = ["classId", "sessionId", "name", "email", "phone", "consent"];
 
-export function BookingForm() {
-  const { classId, sessionId } = useSelection();
+export type PlanOption = { item: string; name: string; detail: string };
+
+// Plans are shown without prices: this form only ever books the free first class.
+export function BookingForm({ plans }: { plans: PlanOption[] }) {
+  const { classId, sessionId, plans: picked } = useSelection();
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [problem, setProblem] = useState("");
@@ -35,7 +38,8 @@ export function BookingForm() {
     if (state === "sending") return;
     setProblem("");
     leadId.current ||= crypto.randomUUID();
-    const values = { ...Object.fromEntries(new FormData(event.currentTarget)), classId, sessionId, leadId: leadId.current };
+    const data = new FormData(event.currentTarget);
+    const values = { ...Object.fromEntries(data), plans: data.getAll("plans"), classId, sessionId, leadId: leadId.current };
     const check = validateBooking(values);
     if (check.status === "invalid") return showErrors(check.errors);
     setErrors({});
@@ -69,7 +73,7 @@ export function BookingForm() {
 
   if (state === "done") {
     return (
-      <div className="form-card booked">
+      <div id="booking-form" className="form-card booked">
         <h3 ref={done} tabIndex={-1}>You&apos;re in, {booked.name}.</h3>
         <p>
           We&apos;ve got you down for <strong>{booked.what}</strong> on <strong>{booked.when}</strong>. Isla will email you to
@@ -91,30 +95,54 @@ export function BookingForm() {
   const error = (name: FieldName) => errors[name] && <p className="field-error" id={`e-${name}`}>{errors[name]}</p>;
 
   return (
-    <form ref={form} className="form-card" action="/api/booking" method="post" onSubmit={submit} noValidate>
-      <div className="field">
-        <label htmlFor="f-classId">Which class?</label>
-        <select {...field("classId")} value={classId} onChange={(e) => chooseClass(e.target.value)}>
-          <option value="">Choose a class</option>
-          {CLASSES.map((c) => (
-            <option key={c.id} value={c.id}>{c.name}: {c.goodFor.toLowerCase()}</option>
-          ))}
-        </select>
-        {error("classId")}
-      </div>
+    <form ref={form} id="booking-form" className="form-card" action="/api/booking" method="post" onSubmit={submit} noValidate>
+      <fieldset className="choice-box choice-free">
+        <legend>Your first class</legend>
+        <label className="choice">
+          <input type="radio" name="firstClass" value="FREE" defaultChecked />
+          <span><strong>FREE first class</strong> <small>Nothing to pay, no card needed</small></span>
+        </label>
+        <div className="field">
+          <label htmlFor="f-classId">Which class?</label>
+          <select {...field("classId")} value={classId} onChange={(e) => chooseClass(e.target.value)}>
+            <option value="">Choose a class</option>
+            {CLASSES.map((c) => (
+              <option key={c.id} value={c.id}>{c.name}: {c.goodFor.toLowerCase()}</option>
+            ))}
+          </select>
+          {error("classId")}
+        </div>
 
-      <div className="field">
-        <label htmlFor="f-sessionId">Which day?</label>
-        <select {...field("sessionId")} value={sessionId} onChange={(e) => chooseSession(e.target.value)}>
-          <option value="">Choose a day and time</option>
-          {(classId ? sessionsFor(classId) : CLASSES.flatMap((c) => sessionsFor(c.id))).map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.day} {s.time}, {s.minutes} minutes{classId ? "" : ` (${classById(s.classId)?.name})`}
-            </option>
-          ))}
-        </select>
-        {error("sessionId")}
-      </div>
+        <div className="field">
+          <label htmlFor="f-sessionId">Which day?</label>
+          <select {...field("sessionId")} value={sessionId} onChange={(e) => chooseSession(e.target.value)}>
+            <option value="">Choose a day and time</option>
+            {(classId ? sessionsFor(classId) : CLASSES.flatMap((c) => sessionsFor(c.id))).map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.day} {s.time}, {s.minutes} minutes{classId ? "" : ` (${classById(s.classId)?.name})`}
+              </option>
+            ))}
+          </select>
+          {error("sessionId")}
+        </div>
+      </fieldset>
+
+      <fieldset className="choice-box" aria-describedby="plans-note">
+        <legend>May consider this plan <span className="optional">(optional)</span></legend>
+        <p id="plans-note" className="choice-note">For after your free class. It won&apos;t sign you up.</p>
+        {plans.map((p) => (
+          <label key={p.item} className="choice">
+            <input
+              type="checkbox"
+              name="plans"
+              value={p.detail ? `${p.name}: ${p.detail}` : p.name}
+              checked={picked.includes(p.item)}
+              onChange={(e) => choosePlans(e.target.checked ? [...picked, p.item] : picked.filter((item) => item !== p.item))}
+            />
+            <span><strong>{p.name}</strong> {p.detail && <small>{p.detail}</small>}</span>
+          </label>
+        ))}
+      </fieldset>
 
       <div className="field-pair">
         <div className="field">
@@ -157,9 +185,8 @@ export function BookingForm() {
 
       {problem && <p className="form-problem" role="alert">{problem}</p>}
       <button type="submit" className="btn btn-accent btn-wide" aria-disabled={state === "sending"}>
-        {state === "sending" ? "Booking your place…" : "Book my free class"}
+        {state === "sending" ? "Booking your place…" : "Book my first FREE class"}
       </button>
-      <p className="form-note">No card needed.</p>
     </form>
   );
 }

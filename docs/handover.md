@@ -39,7 +39,7 @@ The "Most popular" tag follows `popular: true` in the same file. Move those word
 
 ## Where bookings go
 
-Each booking is emailed to your inbox. Press **Reply** to answer the person directly. A copy also goes to the test address used for the course.
+Each booking is emailed to your inbox, with the free first class they chose and any plan they ticked under "May consider this plan". Press **Reply** to answer the person directly. A copy also goes to the test address used for the course.
 
 If bookings stop arriving, check your spam folder first. Then look in Vercel under **Logs** for "Lead delivery", which says what went wrong.
 

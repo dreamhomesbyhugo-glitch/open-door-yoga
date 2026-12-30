@@ -24,7 +24,7 @@ export default function Privacy() {
       <h2>What we collect</h2>
       <ul>
         <li>Your name and email address, and your phone number if you give it.</li>
-        <li>The class and time you chose.</li>
+        <li>The class and time you chose, and any plan you said you may consider.</li>
         <li>Anything you write in the message box. If you mention an injury or health condition, we use it only to teach you safely.</li>
         <li>Anonymous visitor counts, which don&apos;t use cookies or identify you.</li>
       </ul>

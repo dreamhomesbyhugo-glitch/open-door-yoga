@@ -1,5 +1,6 @@
 "use client";
 
+import { choosePlans } from "@/lib/selection";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -31,7 +32,7 @@ export function SiteHeader() {
             <Link key={href} href={href} className="nav-link" onClick={() => setOpen(false)}>{label}</Link>
           ))}
         </nav>
-        <Link href="/#book" className="btn btn-accent btn-small" onClick={() => setOpen(false)}>Free class</Link>
+        <Link href="/#booking-form" className="btn btn-accent btn-small" onClick={() => { setOpen(false); choosePlans([]); }}>First class FREE</Link>
         <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
         </button>

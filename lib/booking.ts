@@ -13,6 +13,10 @@ export type Booking = {
   sessionId: string;
   session: string;
   message: string;
+  /** Always the free first class. Nobody pays through this form. */
+  firstClass: "FREE";
+  /** Plans they ticked under "May consider this plan", as "name: short description". */
+  plans: string;
   consent: true;
 };
 
@@ -24,6 +28,14 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^\+?\d{10,14}$/;
 
 const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
+
+// One plan arrives as text, several as a list. Kept short and on one line for the email.
+const planList = (value: unknown) =>
+  (Array.isArray(value) ? value : [value])
+    .slice(0, 12)
+    .map((plan) => text(plan, 160).replace(/\s+/g, " "))
+    .filter(Boolean)
+    .join("; ");
 
 export function validateBooking(raw: unknown): Result {
   const body = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
@@ -59,6 +71,8 @@ export function validateBooking(raw: unknown): Result {
       sessionId: session.id,
       session: `${session.day} ${session.time}`,
       message: text(body.message, 1000),
+      firstClass: "FREE",
+      plans: planList(body.plans),
       consent: true,
     },
   };

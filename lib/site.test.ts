@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { formatPrice, getPrices, parsePrices, withLabels } from "./prices";
 import { validateBooking } from "./booking";
-import { deliverLead, type Config } from "./leads";
+import { deliverLead, emailText, type Config } from "./leads";
 import { CLASSES, SESSIONS, ZONES, sessionsFor } from "@/content/classes";
 
 const good = {
@@ -49,6 +49,15 @@ describe("booking", () => {
   it("rejects a time that belongs to a different class", () => {
     expect(validateBooking({ ...good, sessionId: "sat-1000" }).status).toBe("invalid");
   });
+  it("keeps the plans they may consider, and always books the first class as free", () => {
+    const plansOf = (plans: unknown) => {
+      const r = validateBooking({ ...good, plans });
+      return r.status === "ok" ? [r.data.firstClass, r.data.plans] : r;
+    };
+    expect(plansOf(undefined)).toEqual(["FREE", ""]);
+    expect(plansOf("Monthly unlimited: Every class\nBcc: x")).toEqual(["FREE", "Monthly unlimited: Every class Bcc: x"]);
+    expect(plansOf(["Single class: Drop in", "Desk-mate pass"])).toEqual(["FREE", "Single class: Drop in; Desk-mate pass"]);
+  });
   it("quietly drops bots", () => expect(validateBooking({ ...good, website: "x" }).status).toBe("spam"));
 });
 
@@ -60,6 +69,13 @@ describe("lead delivery", () => {
     const f = vi.fn(async () => new Response("{}"));
     expect(await deliverLead(result.data, config, "now", f as unknown as typeof fetch)).toEqual({ inbox: true, capture: true });
     expect(f).toHaveBeenCalledTimes(2);
+  });
+  it("puts the free class and the plan in the email, without a price", () => {
+    const text = emailText({ ...result.data, plans: "Monthly unlimited: Every class, every week" }, "now");
+    expect(text).toContain("First class: FREE, Desk Back Rescue");
+    expect(text).toContain("May consider this plan: Monthly unlimited: Every class, every week");
+    expect(text).not.toContain("£");
+    expect(emailText(result.data, "now")).toContain("May consider this plan: none ticked");
   });
   it("still sends one when the other is down, retrying with the same email key", async () => {
     const f = vi.fn(async (url: string) => new Response("", { status: url.includes("resend") ? 500 : 200 }));

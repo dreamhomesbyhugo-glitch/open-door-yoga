@@ -7,7 +7,11 @@ export async function POST(request: Request) {
   const isJson = (request.headers.get("content-type") ?? "").includes("application/json");
   let body: unknown;
   try {
-    body = isJson ? await request.json() : Object.fromEntries(await request.formData());
+    if (isJson) body = await request.json();
+    else {
+      const form = await request.formData();
+      body = { ...Object.fromEntries(form), plans: form.getAll("plans") };
+    }
   } catch {
     return Response.json({ ok: false, message: "We couldn't read that booking. Please try again." }, { status: 400 });
   }

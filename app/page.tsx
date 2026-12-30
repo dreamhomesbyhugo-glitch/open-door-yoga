@@ -44,10 +44,10 @@ export default function Home() {
               <li><strong>0</strong> experience needed</li>
             </ul>
           </div>
-          <a href="#book" className="book-bar">
+          <SelectLink freeOnly className="book-bar">
             <span>Book My First FREE Class</span>
             <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M34 2l10 10-10 10" fill="none" stroke="currentColor" strokeWidth="4" /></svg>
-          </a>
+          </SelectLink>
           <BodyExplorer />
         </div>
       </div>
@@ -100,7 +100,7 @@ export default function Home() {
               <li><strong>Turn up as you are.</strong> We lend you a mat and show you where to stand.</li>
               <li><strong>Decide afterwards.</strong> If it isn&apos;t for you, you owe us nothing.</li>
             </ol>
-            <a href="#book" className="btn btn-navy">Book my free class</a>
+            <SelectLink freeOnly className="btn btn-navy">Book my first FREE class</SelectLink>
           </div>
         </div>
       </section>
@@ -117,9 +117,9 @@ export default function Home() {
                 {p.popular && <p className="popular-tag">Most popular</p>}
                 <h3>{p.name}</h3>
                 {p.detail && <p className="price-detail">{p.detail}</p>}
-                <a href="#book" className={p.popular ? "btn btn-accent btn-small" : "text-link"} aria-label={`Try a class free first, then ${p.name}`}>
-                  Try a class free first
-                </a>
+                <SelectLink plan={p.item} className={p.popular ? "btn btn-accent btn-small" : "text-link"} label={`Try your first class FREE, then consider ${p.name}`}>
+                  Try your first class FREE
+                </SelectLink>
               </div>
               <p className="price">{formatPrice(p.pence)}</p>
             </li>
@@ -139,7 +139,7 @@ export default function Home() {
               <li><strong>Water.</strong> There&apos;s a tap if you forget your bottle.</li>
               <li><strong>Warm socks and a jumper.</strong> For the lying-down part at the end.</li>
             </ul>
-            <p className="bring-note">Leave the mat at home. Mats, blocks, blankets and cushions are all here, and all free to use.</p>
+            <p className="bring-note">Leave the mat at home. Mats, blocks, blankets and cushions are all here for you to use.</p>
           </div>
         </div>
         <div className="wrap questions" data-reveal>
@@ -201,7 +201,7 @@ export default function Home() {
             <h2>The door&apos;s open.</h2>
             <p>Tell us which class you fancy. Isla reads every booking herself and replies within one working day.</p>
           </div>
-          <BookingForm />
+          <BookingForm plans={prices.map(({ item, name, detail }) => ({ item, name, detail }))} />
         </div>
       </section>
     </>
