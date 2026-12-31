@@ -57,6 +57,18 @@ These are under **Settings**, then **Environment Variables**. Never put them in 
 
 Resend's free test sender only delivers to the email address that owns the Resend account. To use another inbox, verify your own domain in Resend, then set `LEAD_FROM_EMAIL`.
 
+## Your web address
+
+The site is at **https://opendooryogaglasgow.vercel.app**. The `.vercel.app` ending comes with the free hosting.
+
+If you'd like your own address, **opendooryogaglasgow.com** was available on 30 December 2026 for $11.90 a year through Vercel. To use it:
+
+1. Buy it at vercel.com/domains, signed in to the account that hosts the site.
+2. In Vercel, open the project, then **Settings**, then **Domains**, and add it.
+3. Set `NEXT_PUBLIC_SITE_URL` to `https://opendooryogaglasgow.com` and redeploy, so Google reads the new address.
+
+The current address keeps working.
+
 ## Undoing a mistake
 
 In Vercel, open **Deployments**, find the last good one, and choose **Instant Rollback**.

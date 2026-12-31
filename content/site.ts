@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: "Open Door Yoga",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://opendooryoga.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://opendooryogaglasgow.vercel.app",
   phone: "0141 496 0182",
   phoneHref: "tel:+441414960182",
   email: "hello@opendooryoga.example",

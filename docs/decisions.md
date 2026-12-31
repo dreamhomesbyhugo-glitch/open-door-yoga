@@ -51,6 +51,7 @@
 - **Why:** made by the Next.js team, and it republishes the site whenever a file changes on GitHub. That is how the client updates prices.
 - **Pros:** free secure address, fast in the UK, easy to undo a bad change.
 - **Cons:** a real business would need the paid plan.
+- **Address:** the free one, opendooryogaglasgow.vercel.app. The client could buy opendooryogaglasgow.com, which was available on 30 December 2026 for $11.90 a year. The handover guide explains how to connect it.
 
 ## 7. Forms: own booking form, with Resend for email
 
